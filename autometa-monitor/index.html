@@ -45,7 +45,14 @@ h2,h3,.inquiry b{word-break:keep-all;overflow-wrap:anywhere}
 .btn-sub{border:1px solid var(--gold);color:var(--gold-light)}
 .offer{border-left:3px solid var(--gold);padding:2px 0 2px 14px;margin:22px 0 0;color:#F6F1E8!important}
 .offer b{display:block;color:var(--gold-light);font-size:17px}
+.offer .label{display:block;font-size:14px;color:#DDE3DA;font-weight:500}
+.offer .amount{font-family:"Noto Serif JP",serif;font-size:24px;line-height:1.4}
+.nb{white-space:nowrap}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-flow{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:stretch;max-width:520px}
+.hero-flow li{border:1px solid rgba(195,159,104,.55);border-radius:8px;padding:8px 6px;text-align:center;font-size:15px;font-weight:500;line-height:1.45;color:#F6F1E8;word-break:keep-all;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:center}
+.hero-flow li small{display:block;font-size:12px;letter-spacing:.08em;color:var(--gold-light);font-weight:700}
+.hero-flow li.arr{border:0;padding:0;color:var(--gold);font-size:16px}
 
 /* problem */
 .columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -107,7 +114,18 @@ table.compare{width:100%;border-collapse:collapse;background:var(--white);font-s
 table.compare th,table.compare td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
 table.compare thead th{background:var(--forest);color:#F6F1E8;font-family:"Noto Serif JP",serif;font-weight:600}
 table.compare tbody th{background:var(--surface);font-weight:500;width:27%}
-.price{font-family:"Noto Serif JP",serif;font-size:20px;font-weight:600}
+.price{font-family:"Noto Serif JP",serif;font-size:20px;font-weight:600;white-space:nowrap}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0 12px}
+.plan{background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.plan h3{background:var(--forest);color:#F6F1E8;font-size:19px;padding:12px 20px}
+.plan dl{margin:0;padding:6px 20px 14px}
+.plan dl>div{display:grid;grid-template-columns:5.5em 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.plan dl>div:last-child{border-bottom:0}
+.plan dt{font-size:14px;font-weight:500;color:var(--muted)}
+.plan dd{margin:0;word-break:auto-phrase}
+.plan .price{font-size:22px}
+.plans-note{font-size:15px;margin:0 0 30px}
+.detail-title{font-size:19px;margin:0 0 12px}
 .small{font-size:13.5px;color:var(--muted)}
 
 .seats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:26px}
@@ -146,7 +164,9 @@ table.events tbody th{width:38%}
 }
 @media (max-width:640px){
   section{padding:54px 0}
-  .columns,.flow,.seats,.change{grid-template-columns:1fr}
+  .columns,.flow,.seats,.change,.plans{grid-template-columns:1fr}
+  .plan h3{padding:10px 16px}
+  .plan dl{padding:4px 16px 10px}
   .change .arrow{justify-self:center;transform:rotate(90deg);line-height:1}
   .shots{max-width:none}
   table.compare{min-width:0;display:block;background:none}
@@ -161,6 +181,10 @@ table.events tbody th{width:38%}
   .btn{width:100%}
   .screen-table .opt{display:none}
 }
+@media (max-width:360px){
+  .hero-flow{gap:4px}
+  .hero-flow li{padding:8px 3px}
+}
 </style>
 </head>
 <body>
@@ -169,8 +193,15 @@ table.events tbody th{width:38%}
   <div class="wrap">
     <span class="tag">NLS機器をお持ちの方へ　モニター募集</span>
     <h1>寝ている間に、<br>自動でセラピーが<br>実施される。</h1>
-    <p>AutoMeta（オートメタ）は、NLS機器の調査とセラピーの操作を、予定どおりに自動で行うWindows用のソフトです。予定を登録しておくと、夜間に順次実行されます。画面の前に座っている必要はありません。</p>
-    <p class="offer"><b>モニター価格：初期費用49,800円<br>（セットアップ込み）</b>先着5名＋5事業者</p>
+    <p>AutoMeta（オートメタ）は、NLS機器の調査とセラピーの操作を、予定どおりに自動で行うWindows用のソフトです。</p>
+    <ol class="hero-flow" aria-label="使い方：予定を登録、自動で実行、翌朝に確認">
+      <li><small>1</small>予定を<wbr>登録</li>
+      <li class="arr" aria-hidden="true">→</li>
+      <li><small>2</small>夜間に<wbr>自動実行</li>
+      <li class="arr" aria-hidden="true">→</li>
+      <li><small>3</small>翌朝に<wbr>確認</li>
+    </ol>
+    <p class="offer"><span class="label">モニター価格・初期費用（税込・セットアップ込み）</span><b><span class="amount nb">49,800円</span></b>先着5名＋5事業者</p>
     <div class="hero-cta">
       <a class="btn btn-main" href="https://lin.ee/zxr0ojt" target="_blank" rel="noopener">LINEで相談</a>
       <a class="btn btn-sub" href="#monitor">モニターの条件</a>
@@ -218,7 +249,7 @@ table.events tbody th{width:38%}
     <ol class="flow">
       <li><span class="when">STEP 1</span><h3>予定の登録</h3><p>お名前、実行する内容、日時を登録します。毎日・曜日ごとなどの繰り返しも選択できます。</p></li>
       <li><span class="when">STEP 2</span><h3>自動で実行</h3><p>予定の時刻になると、調査とセラピーの操作を順に実行します。</p></li>
-      <li><span class="when">STEP 3</span><h3>翌朝の確認</h3><p>完了した予定と確認が必要な予定を、「確認待ち」の画面で確認します。</p></li>
+      <li><span class="when">STEP 3</span><h3>翌朝の確認</h3><p>実行の結果を確認します。確認が必要な予定は、「確認待ち」の画面に残ります。</p></li>
     </ol>
     <div class="screen" role="img" aria-label="AutoMeta の予定一覧の画面イメージ。お名前、実行内容、繰り返し、次に実行される日時が並んでいる">
       <div class="screen-title"><span>AutoMeta - スケジュール</span><span>×</span></div>
@@ -238,7 +269,7 @@ table.events tbody th{width:38%}
     <h3 style="font-size:19px;margin:36px 0 6px">この画面の操作を、<wbr>AutoMetaが行います</h3>
     <p style="font-size:15px">普段は手作業で行っている調査とセラピーを、自動で進めます。</p>
     <div class="shots">
-      <figure><img src="screen_scan.jpg" width="1000" height="653" loading="lazy" alt="NLS機器のソフトの調査中の画面"><figcaption>調査中の画面</figcaption></figure>
+      <figure><img src="screen_scan_skeleton.png" width="1916" height="1074" loading="lazy" alt="NLS機器のソフトの画面。骨格の正面図に番号付きの印が並び、右側に終了・ポーズのボタンと数値の欄がある"><figcaption>NLS機器のソフトの画面（骨格の正面図）</figcaption></figure>
     </div>
     <p class="caption">開発時に記録したNLS機器のソフトの画面です。AutoMetaの説明のために掲載しており、診断や効果を示すものではありません。</p>
   </div>
@@ -250,7 +281,7 @@ table.events tbody th{width:38%}
     <h2>人が見ていなくても、<wbr>誤りに気づける<wbr>仕組みです。</h2>
     <div class="safety">
       <div><h3>お名前の照合</h3><p>実行の前に、画面に表示されたお名前と予定のお名前が一致するかを確認します。一致しない場合は実行しません。</p></div>
-      <div><h3>実行結果の確認</h3><p>実行後に履歴を確認し、増えていなければ「完了」として扱いません（要設定）。</p></div>
+      <div><h3>調査の記録の確認</h3><p>調査の前後で、NLS機器のソフトに残る調査の記録件数を比べます。記録の追加を確認できない場合は、完了として扱わず、「確認待ち」に残します（件数の表示位置の設定が必要です）。</p></div>
       <div><h3>確認待ちに残す</h3><p>途中で停止した予定や確認が必要な予定は、「確認待ち」の画面に残ります。</p></div>
     </div>
   </div>
@@ -261,15 +292,34 @@ table.events tbody th{width:38%}
     <p class="eyebrow">プランと料金（税込）</p>
     <h2>利用目的によって、<wbr>プランが決まります。</h2>
     <p>対価を得てお客様に提供する場合は、人数にかかわらずプロプランをお選びください。</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>スタンダードプラン</h3>
+        <dl>
+          <div><dt>用途</dt><dd>ご本人・ご家族のため</dd></div>
+          <div><dt>初期費用</dt><dd><span class="price">49,800円</span></dd></div>
+          <div><dt>月額</dt><dd><span class="price">なし</span>（買い切り）</dd></div>
+          <div><dt>登録人数</dt><dd>パソコン1台につき5人まで<br><span class="small">無効にした予定の方も人数に含みます</span></dd></div>
+        </dl>
+      </div>
+      <div class="plan">
+        <h3>プロプラン</h3>
+        <dl>
+          <div><dt>用途</dt><dd>お客様への提供（商用利用）</dd></div>
+          <div><dt>初期費用</dt><dd><span class="price">49,800円</span></dd></div>
+          <div><dt>月額</dt><dd><span class="price">月4,980円</span></dd></div>
+          <div><dt>登録人数</dt><dd>上限なし</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="plans-note">金額は税込です。初期費用はモニター価格で、リモートでの最初のセットアップを含みます。</p>
+    <h3 class="detail-title">年払い・サポート・追加のパソコン</h3>
     <div class="table-wrap">
     <table class="compare">
       <thead><tr><th></th><th>スタンダードプラン</th><th>プロプラン</th></tr></thead>
       <tbody>
-        <tr><th>利用目的</th><td data-plan="スタンダードプラン">ご本人・ご家族のため</td><td data-plan="プロプラン">お客様への提供（商用利用）</td></tr>
-        <tr><th>初期費用<br><span class="small">モニター価格・最初のセットアップを含む</span></th><td data-plan="スタンダードプラン"><span class="price">49,800円</span></td><td data-plan="プロプラン"><span class="price">49,800円</span></td></tr>
-        <tr><th>月額</th><td data-plan="スタンダードプラン"><span class="price">なし</span>（買い切り）</td><td data-plan="プロプラン"><span class="price">月4,980円</span><br><span class="small">年払いは49,800円</span></td></tr>
-        <tr><th>登録できる人数</th><td data-plan="スタンダードプラン">パソコン1台につき5人まで<br><span class="small">無効にした予定の方も人数に含みます</span></td><td data-plan="プロプラン">上限なし</td></tr>
-        <tr><th>お客様へのお知らせ</th><td data-plan="スタンダードプラン">なし</td><td data-plan="プロプラン">完了をLINE・メールで自動送信</td></tr>
+        <tr><th>年払い</th><td data-plan="スタンダードプラン">なし（月額がないため）</td><td data-plan="プロプラン"><span class="price">49,800円</span><span class="small">／年</span></td></tr>
+        <tr><th>お客様へのお知らせ</th><td data-plan="スタンダードプラン">なし</td><td data-plan="プロプラン">設定に応じて、実施前・完了のお知らせをLINE・メールで送信</td></tr>
         <tr><th>ご自身への通知</th><td data-plan="スタンダードプラン">画面の表示のみ</td><td data-plan="プロプラン">画面の表示 ＋ LINE・メール</td></tr>
         <tr><th>サポート</th><td data-plan="スタンダードプラン">チャット（LINE）</td><td data-plan="プロプラン">チャットを優先して対応<br>電話・Zoomは月2回（各30分まで）</td></tr>
         <tr><th>2台目以降のパソコン<br><span class="small">ライセンス・セットアップを含む</span></th><td data-plan="スタンダードプラン">1台につき33,200円</td><td data-plan="プロプラン">1台につき33,200円 ＋ 月2,490円</td></tr>
@@ -313,7 +363,7 @@ table.events tbody th{width:38%}
     <h3 style="font-size:20px;margin:40px 0 14px">お使いいただく前に、<wbr>ご確認ください</h3>
     <ul class="check">
       <li>NLS機器のソフトをインストールしたWindowsのパソコンが必要です（基準：Windows 11、画面1920×1080、拡大125%）</li>
-      <li>運転中は、パソコンとNLS機器のソフトを起動しておく必要があります。ノートパソコンは、閉じると基本的に停止するため、運転中は閉じないでください</li>
+      <li>運転中は、パソコンとNLS機器のソフトを起動しておく必要があります。ノートパソコンは閉じると通常は停止するため、運転中は閉じないでください</li>
       <li>お手持ちの機器に対応しているかどうかは、お問い合わせください</li>
       <li>AutoMetaは操作を自動で行うソフトです。診断や治療を行うものではなく、効果を保証するものでもありません</li>
     </ul>
@@ -328,8 +378,8 @@ table.events tbody th{width:38%}
     <ol class="steps">
       <li><h3>ご相談</h3><p>LINEかメールで、お使いの機器と目的をお知らせください。</p></li>
       <li><h3>対応の確認</h3><p>対応の可否をご回答します。</p></li>
-      <li><h3>お申込み・お支払い</h3><p>セットアップの提供時期と規約をご確認のうえ、お申し込みください。初期費用のお支払いはPayPalでご案内します。請求書が必要な方には別途発行します。</p></li>
-      <li><h3>最初のセットアップ</h3><p>ご入金の確認後、セットアップの日時を調整します。担当がリモートで設定と動作確認を行います（約1時間）。</p></li>
+      <li><h3>お申込み・お支払い</h3><p>セットアップの提供時期と規約をご確認のうえ、お申し込みください。初期費用は、PayPalまたは銀行振込でお支払いいただけます。お支払いの方法は個別にご案内します。請求書が必要な方には別途発行します。</p></li>
+      <li><h3>最初のセットアップ</h3><p>ご入金の確認後、セットアップの日時を調整します。担当がリモートで設定と動作確認を行います（約1時間）。現地への出張をご希望の場合は、別途費用（33,000円＋交通費などの実費）がかかります。</p></li>
       <li><h3>ご利用開始</h3><p>セットアップの完了後、利用者コードの控えと配布物をお渡しします。</p></li>
     </ol>
   </div>
@@ -337,28 +387,35 @@ table.events tbody th{width:38%}
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">画面の変更や不具合が起きたとき</p>
-    <h2>画面が変わると、<wbr>動かなくなることが<wbr>あります。</h2>
-    <p>AutoMetaは、NLS機器のソフトの画面を操作して動作するためです。</p>
+    <p class="eyebrow">画面の変更や不具合への対応</p>
+    <h2>ご利用中の<wbr>サポートについて</h2>
+    <p>AutoMetaは、NLS機器のソフトの画面を操作して動作します。そのため、NLS機器のソフトの更新などで画面が変わると、AutoMetaが動作しなくなる場合があります。起きたことごとの対応は、次のとおりです。</p>
     <div class="table-wrap">
     <table class="compare events">
-      <thead><tr><th>発生した事象</th><th>対応</th></tr></thead>
+      <thead><tr><th>起きたこと</th><th>対応</th></tr></thead>
       <tbody>
-        <tr><th>NLS機器のソフトのバージョンアップ等により画面が変更になり、動作しなくなった場合</th><td>対応版を作成した場合は、無償でお渡しします。ただし、対応版の提供を保証するものではありません。</td></tr>
-        <tr><th>AutoMetaの不具合</th><td>無償で修正します。</td></tr>
+        <tr><th>NLS機器のソフトの更新などで画面が変わり、AutoMetaが動作しなくなった場合</th><td>対応版を作成した場合は、無償でお渡しします。ただし、対応版の提供を保証するものではありません。</td></tr>
+        <tr><th>AutoMetaの不具合</th><td>サポートの範囲で修正し、修正版を無償でお渡しします。</td></tr>
         <tr><th>お使いの環境に固有の問題</th><td>まずチャットでご相談ください。通話や画面共有が必要な場合は、プランに応じてご案内します。</td></tr>
       </tbody>
     </table>
     </div>
+    <h3 style="font-size:18px;margin:32px 0 6px">不具合の報告も、<wbr>画面から簡単に</h3>
+    <ol class="steps">
+      <li><p>運転中の画面で「ログ」を押す</p></li>
+      <li><p>必要に応じて状況を一言入力</p></li>
+      <li><p>「送信」を押す</p></li>
+    </ol>
+    <p class="small" style="margin-top:12px">直近3日分の動作記録を送信できます。送信前に「ログを確認」で内容を確認できます。</p>
   </div>
 </section>
 
 <section class="alt">
   <div class="wrap">
     <h2>よくあるご質問</h2>
-    <details><summary>パソコンに詳しくなくても使えますか。</summary><p>最初のセットアップは初期費用に含まれており、担当がリモートで行います。日々の操作は、予定の登録と運転の開始が中心です。</p></details>
-    <details><summary>お客様に、何が届きますか。</summary><p>プロプランでは、実施完了のお知らせをLINEまたはメールで送信できます。文面には、効果や効能に関する内容を含めていません。</p></details>
-    <details><summary>返金はできますか。</summary><p>初回セットアップの完了前にお客様のご都合でキャンセルされる場合は、初期費用から、PayPalから当方に返還されない当該取引の決済手数料の実額を差し引いて返金します。当方がAutoMetaを提供できなかった場合は、初期費用を全額返金します。完了後のお客様都合によるキャンセルでは、原則として初期費用を返金しません。詳しくは<a href="tokushoho.html">特定商取引法に基づく表記</a>をご確認ください。</p></details>
+    <details><summary>パソコンに詳しくなくても使えますか。</summary><p>最初のセットアップは初期費用に含まれており、担当がリモートで行います（現地への出張をご希望の場合は別途費用がかかります）。日々の操作は、予定の登録と運転の開始が中心です。</p></details>
+    <details><summary>お客様に、何が届きますか。</summary><p>プロプランでは、設定に応じて、実施前・完了のお知らせをLINEまたはメールで送信できます。文面には、効果や効能に関する内容を含めていません。</p></details>
+    <details><summary>返金はできますか。</summary><p>初回セットアップの完了前にお客様のご都合でキャンセルされる場合は、初期費用を返金します。PayPalでお支払いの場合は、PayPalから当方に返還されない当該取引の決済手数料の実額を差し引きます。銀行振込でお支払いの場合の返金の方法は、個別にご案内します。当方がAutoMetaを提供できなかった場合は、初期費用を全額返金します。完了後のお客様都合によるキャンセルでは、原則として初期費用を返金しません。詳しくは<a href="tokushoho.html">特定商取引法に基づく表記</a>をご確認ください。</p></details>
   </div>
 </section>
 
@@ -369,7 +426,7 @@ table.events tbody th{width:38%}
     <p>お手持ちの機器に対応しているかどうかも、<wbr>こちらからお問い合わせください。<br>ご相談だけでも構いません。</p>
     <div class="hero-cta">
       <a class="btn btn-main" href="https://lin.ee/zxr0ojt" target="_blank" rel="noopener">LINE「AutoMetaサポート」で相談</a>
-      <a class="btn btn-sub" href="mailto:support@therapyreport.jp?subject=AutoMeta%20%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC%E3%81%AE%E7%9B%B8%E8%AB%87">メールで相談</a>
+      <a class="btn btn-sub" href="mailto:support@therapyreport.jp?subject=AutoMeta%20%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC%E3%81%AE%E7%9B%B8%E8%AB%87&amp;body=%E3%81%94%E7%9B%B8%E8%AB%87%E3%81%AE%E9%9A%9B%E3%81%AF%E3%80%81%E6%AC%A1%E3%81%AE3%E7%82%B9%E3%82%92%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%0D%0A%0D%0A1.%20%E3%81%8A%E5%90%8D%E5%89%8D%0D%0A%0D%0A%0D%0A2.%20%E3%81%8A%E4%BD%BF%E3%81%84%E3%81%AE%E6%A9%9F%E5%99%A8%E3%81%A8%E3%83%91%E3%82%BD%E3%82%B3%E3%83%B3%EF%BC%88%E3%83%8E%E3%83%BC%E3%83%88%EF%BC%8F%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97%EF%BC%89%0D%0A%0D%0A%0D%0A3.%20%E5%88%A9%E7%94%A8%E7%9B%AE%E7%9A%84%EF%BC%88%E3%81%94%E6%9C%AC%E4%BA%BA%E3%83%BB%E3%81%94%E5%AE%B6%E6%97%8F%EF%BC%8F%E3%81%8A%E5%AE%A2%E6%A7%98%E3%81%B8%E3%81%AE%E6%8F%90%E4%BE%9B%EF%BC%89%0D%0A%0D%0A%0D%0A">メールで相談</a>
     </div>
     <div class="inquiry">
       <b>ご相談の際は、次の3点を<wbr>お知らせください</b>
