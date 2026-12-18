@@ -13,6 +13,6 @@ document.querySelector('#copy-guide')?.addEventListener('click', async () => {
 });
 document.querySelector('#share-guide')?.addEventListener('click', async () => {
   if (!navigator.share) { area.focus(); area.select(); status.textContent='この端末では共有機能が使えません。案内文をコピーしてお使いください。'; return; }
-  try { await navigator.share({title:'メタアナライザーのご案内',text:area.value.split('\n\n')[0],url:'https://web.kamayancoach.com/meta-analyzer/line/'}); status.textContent='共有操作を終了しました。'; }
+  try { await navigator.share({title:'メタアナライザーのご案内',text:area.value}); status.textContent='共有操作を終了しました。'; }
   catch(e) { status.textContent=e.name==='AbortError' ? '共有をキャンセルしました。' : '共有できませんでした。案内文をコピーしてお使いください。'; }
 });
