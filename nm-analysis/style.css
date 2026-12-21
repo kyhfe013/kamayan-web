@@ -17,13 +17,8 @@ i {position:relative;width:26px;height:22px;font:bold 9px/22px Arial}
 i::after {content:"";position:absolute;bottom:-3px;left:11px;border-top:6px solid white;border-right:7px solid transparent}
 .panel,section,article {background:#2c5f4b;border-radius:8px;overflow:hidden;box-shadow:0 0 1px #3335,0 4px 8px #3332}
 a.panel:hover {filter:brightness(1.07)}
-.date {text-align:center;font-size:clamp(12px,3.6cqw,15px);color:#ffebaf;font-weight:700}
-.opening {display:grid;text-align:center;background:#067744;border:1px solid #8aeabd;padding:9px 4px;font-size:clamp(13px,3.7cqw,17px)}
-.opening strong {font-size:clamp(16px,4.7cqw,22px)}
-dialog {color:#214b3a;background:white;border:0;border-radius:14px;width:min(360px,90vw);padding:24px;font-size:15px;line-height:1.75}
-dialog::backdrop {background:#092b22aa}
-dialog h2 {font-size:17px;margin-bottom:12px}
-dialog button {display:block;width:100%;margin-top:20px;padding:12px;border:0;border-radius:8px;background:#2c5f4b;color:white;font:inherit;cursor:pointer}
+.cta {position:relative}
+.cta span {position:absolute;left:19%;width:60%;top:69%;height:26%;display:grid;place-items:center;background:#06c755;white-space:nowrap;font-size:2.42cqw;font-weight:bold}
 section,article {padding:10px}
 h2 {font-size:12px;line-height:1.36;margin:0 0 3px}
 .text {white-space:pre-wrap;overflow-wrap:anywhere}
