@@ -1,0 +1,35 @@
+* {box-sizing:border-box}
+body {margin:0; color:white; font:10px/1.5 "Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif}
+body::before {content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(135deg,#2c5f4b,rgba(44,95,75,.88))}
+main {width:min(480px,100% - 40px);margin:auto;padding:60px 0 48px;display:grid;gap:14px;grid-template-columns:100%;container-type:inline-size}
+a {color:inherit;text-decoration:none;display:block}
+a:focus-visible {outline:3px solid #ffda60;outline-offset:3px}
+img {display:block;width:100%;height:auto}
+header {text-align:center;font-weight:700}
+.portrait {width:80px;margin:0 auto 14px;border-radius:50%}
+h1 {margin:0 0 5px;font-size:14px;line-height:20px}
+p {margin:0}
+nav {display:flex;justify-content:center;gap:0;margin:10px 0 5px}
+nav a {width:40px;height:44px;display:grid;place-items:center}
+svg {width:27px}
+b,i {color:#2c5f4b;background:white;border-radius:50%;width:25px;height:25px;font:bold 27px/31px Arial}
+i {position:relative;width:26px;height:22px;font:bold 9px/22px Arial}
+i::after {content:"";position:absolute;bottom:-3px;left:11px;border-top:6px solid white;border-right:7px solid transparent}
+.panel,section,article {background:#2c5f4b;border-radius:8px;overflow:hidden;box-shadow:0 0 1px #3335,0 4px 8px #3332}
+a.panel:hover {filter:brightness(1.07)}
+.cta {position:relative}
+.cta span {position:absolute;left:19%;width:60%;top:69%;height:26%;display:grid;place-items:center;background:#06c755;white-space:nowrap;font-size:2.42cqw;font-weight:bold}
+section,article {padding:10px}
+h2 {font-size:12px;line-height:1.36;margin:0 0 3px}
+.text {white-space:pre-wrap;overflow-wrap:anywhere}
+.video,iframe {position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;margin-bottom:15px}
+.video img {height:100%;object-fit:cover}
+.video span {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#0008;border:2px solid;border-radius:50%;padding-left:2px;width:30px;line-height:26px;text-align:center;font-size:13px}
+@media(min-width:768px){
+  main {padding-top:74px}
+  body {font-size:12px}
+  h1 {font-size:20px;line-height:29px}
+  header {font-size:14px}
+  .portrait {width:112px}
+  h2 {font-size:14px}
+}
