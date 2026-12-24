@@ -24,6 +24,24 @@ if (location.origin === 'https://web.kamayancoach.com' && window.top === window.
     const headings = Array.from(document.querySelectorAll('h1,h2')).slice(0, 40);
     const targets = new Set(['forms.gle', 'pro.form-mailer.jp', 'docs.google.com', 'lin.ee', 'line-harness.kamayan-lh.workers.dev', 'liff.line.me']);
     const buttons = Array.from(document.querySelectorAll('a[href]')).filter(a => targets.has(a.hostname)).slice(0, 40);
+    // 発行した短縮リンクの公開コードだけを引き継ぐ。通常の訪問と外部フォームには触れない。
+    const id = new URLSearchParams(location.search).get('lp_id');
+    if (id && /^[a-f0-9]{14}$/.test(id)) {
+      const main = 'https://liff.line.me/2013208580-MEh0eW8w';
+      const meta = 'https://liff.line.me/2012832380-kDGREa6q';
+      const harness = 'https://line-harness.kamayan-lh.workers.dev/r/';
+      const routes = new Map([
+        [harness+'main-analysis?account=1655537542', [main,'main-analysis']],
+        [harness+'main-nm-analysis?account=1655537542', [main,'main-nm-analysis']],
+        [harness+'meta-nm?account=2011753118', [meta,'meta-nm']],
+        ['https://lin.ee/OQrQd4J', [main,'contact']],
+        [meta,[meta,'booking']]
+      ]);
+      buttons.forEach(a => {
+        const route = routes.get(a.href);
+        if (route) a.href = route[0] + '?lp_entry=' + id + '.' + route[1];
+      });
+    }
     const events = new Map();
     headings.forEach((el,i) => events.set(el, 'lp_section_' + (i + 1)));
     buttons.forEach((el,i) => {
