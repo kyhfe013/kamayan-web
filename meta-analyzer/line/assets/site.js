@@ -1,6 +1,12 @@
 'use strict';
 const params = new URLSearchParams(window.location.search);
 const nm = params.get('from') === 'nm' || document.body.dataset.audience === 'nm';
+const first = !nm && (params.get('from') === 'first' || document.body.dataset.audience === 'first');
+if (first) {
+  document.querySelectorAll('[data-service-link]').forEach(a => { a.href = '/meta-analyzer/line/first/'; });
+  document.querySelectorAll('a[data-context-link]').forEach(a => { const u = new URL(a.href); u.searchParams.set('from','first'); a.href=u.href; });
+  document.querySelectorAll('.related a[href$="/nm/"]').forEach(a => a.remove());
+}
 if (nm) {
   document.querySelectorAll('[data-service-link]').forEach(a => { a.href = '/meta-analyzer/line/nm/'; });
   document.querySelectorAll('a[data-context-link]').forEach(a => { const u = new URL(a.href); u.searchParams.set('from','nm'); a.href=u.href; });
