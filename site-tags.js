@@ -33,6 +33,8 @@ if (location.origin === 'https://web.kamayancoach.com' && window.top === window.
       const routes = new Map([
         [harness+'main-analysis?account=1655537542', [main,'main-analysis']],
         [harness+'main-nm-analysis?account=1655537542', [main,'main-nm-analysis']],
+        [harness+'main-fb-analysis?account=1655537542', [main,'main-fb-analysis']],
+        [harness+'main-event-analysis?account=1655537542', [main,'main-event-analysis']],
         [harness+'meta-nm?account=2011753118', [meta,'meta-nm']],
         ['https://lin.ee/OQrQd4J', [main,'contact']],
         [meta,[meta,'booking']]
